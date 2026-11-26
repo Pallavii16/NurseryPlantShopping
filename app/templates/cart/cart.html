@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+
+{% block title %}Shopping Cart - Go Green E-Nursery{% endblock %}
+
+{% block content %}
+<section class="py-12 bg-cream min-h-[60vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="font-display text-3xl font-bold text-gray-800 mb-8">Shopping Cart</h1>
+        
+        {% if cart_items %}
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Cart Items -->
+            <div class="lg:col-span-2 space-y-4">
+                {% for item in cart_items %}
+                <div class="bg-white rounded-xl shadow-sm p-6 flex flex-col sm:flex-row gap-6">
+                    <!-- Product Image -->
+                    <div class="w-full sm:w-32 h-32 flex-shrink-0 rounded-lg overflow-hidden bg-gray-100">
+                        {% if item.product.image %}
+                        <img src="{{ url_for('static', filename='uploads/' + item.product.image) }}" 
+                             alt="{{ item.product.name }}"
+                             class="w-full h-full object-cover">
+                        {% else %}
+                        <div class="w-full h-full flex items-center justify-center">
+                            <i class="fas fa-seedling text-4xl text-gray-300"></i>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Product Details -->
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h3 class="font-display text-lg font-semibold text-gray-800">
+                                    <a href="{{ url_for('shop.product_detail', slug=item.product.slug) }}" class="hover:text-forest-600">
+                                        {{ item.product.name }}
+                                    </a>
+                                </h3>
+                                {% if item.product.category %}
+                                <p class="text-sm text-gray-500">{{ item.product.category.name }}</p>
+                                {% endif %}
+                            </div>
+                            <form action="{{ url_for('cart.remove_from_cart', item_id=item.id) }}" method="post">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="text-gray-400 hover:text-red-500 transition" title="Remove">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <!-- Size if applicable -->
+                        {% if item.size %}
+                        <p class="text-sm text-gray-600 mb-2">Size: {{ item.size }}</p>
+                        {% endif %}
+                        
+                        <div class="flex flex-wrap items-end justify-between gap-4 mt-4">
+                            <!-- Quantity -->
+                            <form action="{{ url_for('cart.update_cart', item_id=item.id) }}" method="post" class="flex items-center gap-2">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <div class="flex items-center border border-gray-200 rounded-lg">
+                                    <button type="submit" name="quantity" value="{{ item.quantity - 1 }}" class="px-3 py-1 text-gray-600 hover:bg-gray-100">
+                                        <i class="fas fa-minus text-sm"></i>
+                                    </button>
+                                    <span class="px-4 py-1 border-x border-gray-200 font-medium">{{ item.quantity }}</span>
+                                    <button type="submit" name="quantity" value="{{ item.quantity + 1 }}" 
+                                            {% if item.quantity >= item.product.stock %}disabled{% endif %}
+                                            class="px-3 py-1 text-gray-600 hover:bg-gray-100 disabled:opacity-50">
+                                        <i class="fas fa-plus text-sm"></i>
+                                    </button>
+                                </div>
+                            </form>
+                            
+                            <!-- Price -->
+                            <div class="text-right">
+                                <p class="text-lg font-bold text-forest-700">₹{{ "%.2f"|format(item.subtotal) }}</p>
+                                <p class="text-sm text-gray-500">₹{{ item.product.current_price }} each</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                
+                <!-- Clear Cart -->
+                <div class="flex justify-between items-center pt-4">
+                    <a href="{{ url_for('shop.products') }}" class="text-forest-600 hover:text-forest-800 font-medium flex items-center gap-2">
+                        <i class="fas fa-arrow-left"></i> Continue Shopping
+                    </a>
+                    <form action="{{ url_for('cart.clear_cart') }}" method="post">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit" class="text-red-500 hover:text-red-700 font-medium flex items-center gap-2" 
+                                onclick="return confirm('Are you sure you want to clear your cart?')">
+                            <i class="fas fa-trash"></i> Clear Cart
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Order Summary -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-sm p-6 sticky top-24">
+                    <h2 class="font-display text-xl font-semibold text-gray-800 mb-6">Order Summary</h2>
+                    
+                    <!-- Coupon Code -->
+                   
+                    
+                    <!-- Totals -->
+                    <div class="space-y-3 text-gray-600 border-t border-gray-200 pt-6">
+                        <div class="flex justify-between">
+                            <span>Subtotal</span>
+                            <span class="font-medium text-gray-800">₹{{ "%.2f"|format(cart_total) }}</span>
+                        </div>
+                        
+                        {% if coupon_code and discount > 0 %}
+                        <div class="flex justify-between text-green-600">
+                            <span>Discount ({{ coupon_code }})</span>
+                            <span>-₹{{ "%.2f"|format(discount) }}</span>
+                        </div>
+                        {% endif %}
+                        
+                        <div class="flex justify-between">
+                            <span>Shipping</span>
+                            <span class="font-medium {% if shipping == 0 %}text-green-600{% else %}text-gray-800{% endif %}">
+                                {% if shipping == 0 %}FREE{% else %}₹{{ "%.2f"|format(shipping) }}{% endif %}
+                            </span>
+                        </div>
+                        
+                        {% if cart_total < 999 and cart_total > 0 %}
+                        <p class="text-sm bg-green-50 p-3 rounded-lg" style="color: #16a34a;">
+                            <i class="fas fa-info-circle mr-1"></i>
+                            Add ₹{{ "%.2f"|format(999 - cart_total) }} more for FREE shipping!
+                        </p>
+                        {% endif %}
+                        
+                        <div class="flex justify-between text-lg font-bold text-gray-800 pt-3 border-t border-gray-200">
+                            <span>Total</span>
+                            <span style="color: #15803d;">₹{{ "%.2f"|format(final_total) }}</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Checkout Button -->
+                    <a href="{{ url_for('cart.checkout') }}" class="mt-6 w-full py-4 text-white font-semibold rounded-xl flex items-center justify-center gap-2 block text-center" style="background: linear-gradient(135deg, #15803d 0%, #166534 100%);">
+                        <i class="fas fa-lock"></i> Proceed to Checkout
+                    </a>
+                    
+                  
+                    
+                    
+                </div>
+            </div>
+        </div>
+        
+        {% else %}
+        <!-- Empty Cart -->
+        <div class="text-center py-16">
+            <div class="w-32 h-32 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-shopping-cart text-5xl text-gray-300"></i>
+            </div>
+            <h2 class="font-display text-2xl font-semibold text-gray-800 mb-4">Your cart is empty</h2>
+            <p class="text-gray-600 mb-8 max-w-md mx-auto">
+                Looks like you haven't added any plants to your cart yet. Explore our collection and find your perfect green companion!
+            </p>
+            <a href="{{ url_for('shop.products') }}" class="inline-flex items-center gap-2 px-8 py-4 btn-primary text-white rounded-xl font-semibold">
+                <i class="fas fa-seedling"></i> Start Shopping
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+

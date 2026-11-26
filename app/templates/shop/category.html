@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ category.name }} - Go Green E-Nursery{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="py-12" style="background: linear-gradient(135deg, #166534 0%, #14532d 100%);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center text-white">
+            <nav class="flex items-center justify-center gap-2 text-sm text-white/70 mb-4">
+                <a href="{{ url_for('main.home') }}" class="hover:text-white">Home</a>
+                <i class="fas fa-chevron-right text-xs"></i>
+                <a href="{{ url_for('shop.products') }}" class="hover:text-white">Shop</a>
+                <i class="fas fa-chevron-right text-xs"></i>
+                <span class="text-white">{{ category.name }}</span>
+            </nav>
+            <h1 class="font-display text-4xl font-bold mb-4">{{ category.name }}</h1>
+            {% if category.description %}
+                <p class="text-white/80 max-w-2xl mx-auto">{{ category.description }}</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="py-12 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Toolbar -->
+        <div class="bg-white rounded-xl shadow-sm p-4 mb-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p class="text-gray-600">
+                Showing <span class="font-semibold">{{ products|length }}</span> of <span class="font-semibold">{{ total }}</span> plants
+            </p>
+            
+            <div class="flex items-center gap-4">
+                <label class="text-gray-600 text-sm">Sort by:</label>
+                <select onchange="window.location.href=this.value" class="px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                    <option value="{{ url_for('shop.category', slug=category.slug, sort='newest') }}" {% if request.args.get('sort', 'newest') == 'newest' %}selected{% endif %}>Newest</option>
+                    <option value="{{ url_for('shop.category', slug=category.slug, sort='price_low') }}" {% if request.args.get('sort') == 'price_low' %}selected{% endif %}>Price: Low to High</option>
+                    <option value="{{ url_for('shop.category', slug=category.slug, sort='price_high') }}" {% if request.args.get('sort') == 'price_high' %}selected{% endif %}>Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+        
+        {% if products %}
+        <!-- Products Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {% for product in products %}
+                {% include 'components/product_card.html' %}
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if total_pages > 1 %}
+        <div class="mt-12 flex justify-center">
+            <nav class="flex items-center gap-2">
+                {% if page > 1 %}
+                <a href="{{ url_for('shop.category', slug=category.slug, page=page-1, **filter_args) }}" class="px-4 py-2 bg-white border border-gray-200 rounded-lg hover:bg-green-50 hover:border-green-500 transition">
+                    <i class="fas fa-chevron-left"></i>
+                </a>
+                {% endif %}
+                
+                {% for p in range(1, total_pages + 1) %}
+                    {% if p == page %}
+                    <span class="px-4 py-2 text-white rounded-lg font-semibold" style="background-color: #16a34a;">{{ p }}</span>
+                    {% elif p == 1 or p == total_pages or (p >= page - 2 and p <= page + 2) %}
+                    <a href="{{ url_for('shop.category', slug=category.slug, page=p, **filter_args) }}" class="px-4 py-2 bg-white border border-gray-200 rounded-lg hover:bg-green-50 hover:border-green-500 transition">{{ p }}</a>
+                    {% elif p == page - 3 or p == page + 3 %}
+                    <span class="px-2 text-gray-400">...</span>
+                    {% endif %}
+                {% endfor %}
+                
+                {% if page < total_pages %}
+                <a href="{{ url_for('shop.category', slug=category.slug, page=page+1, **filter_args) }}" class="px-4 py-2 bg-white border border-gray-200 rounded-lg hover:bg-green-50 hover:border-green-500 transition">
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+                {% endif %}
+            </nav>
+        </div>
+        {% endif %}
+        
+        {% else %}
+        <!-- No Products -->
+        <div class="text-center py-16">
+            <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-seedling text-4xl text-gray-400"></i>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-gray-800 mb-2">No plants in this category</h3>
+            <p class="text-gray-600 mb-6">Check back soon for new additions!</p>
+            <a href="{{ url_for('shop.products') }}" class="inline-flex items-center gap-2 px-6 py-3 text-white rounded-xl font-semibold" style="background: linear-gradient(135deg, #15803d 0%, #166534 100%);">
+                <i class="fas fa-leaf"></i> Browse All Plants
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

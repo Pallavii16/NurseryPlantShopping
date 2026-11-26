@@ -1,0 +1,189 @@
+{% extends 'base.html' %}
+
+{% block title %}Plant Care Guide - Go Green E-Nursery{% endblock %}
+
+{% block content %}
+<section class="gradient-bg hero-pattern py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+        <h1 class="font-display text-4xl md:text-5xl font-bold mb-4">Plant Care Guide</h1>
+        <p class="text-xl text-white/80 max-w-2xl mx-auto">Everything you need to know to keep your plants happy and thriving</p>
+    </div>
+</section>
+
+<section class="py-20 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Watering -->
+            <div class="bg-white rounded-2xl p-8 shadow-md">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                    <i class="fas fa-tint text-3xl text-blue-500"></i>
+                </div>
+                <h3 class="font-display text-xl font-semibold mb-4">Watering Tips</h3>
+                <ul class="space-y-3 text-gray-600">
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span>Check soil moisture before watering - stick your finger 1-2 inches deep</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span>Water thoroughly until it drains from the bottom</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span>Use room temperature water when possible</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span>Reduce watering in winter months</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Light -->
+            <div class="bg-white rounded-2xl p-8 shadow-md">
+                <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mb-6">
+                    <i class="fas fa-sun text-3xl text-yellow-500"></i>
+                </div>
+                <h3 class="font-display text-xl font-semibold mb-4">Light Requirements</h3>
+                <ul class="space-y-3 text-gray-600">
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span><strong>Low light:</strong> 2-4 feet from a window</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span><strong>Medium:</strong> Near a north or east-facing window</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span><strong>Bright indirect:</strong> Near south/west window with sheer curtain</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span>Rotate plants monthly for even growth</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Humidity -->
+            <div class="bg-white rounded-2xl p-8 shadow-md">
+                <div class="w-16 h-16 bg-cyan-100 rounded-full flex items-center justify-center mb-6">
+                    <i class="fas fa-cloud text-3xl text-cyan-500"></i>
+                </div>
+                <h3 class="font-display text-xl font-semibold mb-4">Humidity Control</h3>
+                <ul class="space-y-3 text-gray-600">
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span>Group plants together to increase humidity</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span>Use a pebble tray filled with water</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span>Mist tropical plants regularly</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span>Keep plants away from heating/AC vents</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Fertilizing -->
+            <div class="bg-white rounded-2xl p-8 shadow-md">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-6">
+                    <i class="fas fa-seedling text-3xl text-green-500"></i>
+                </div>
+                <h3 class="font-display text-xl font-semibold mb-4">Fertilizing</h3>
+                <ul class="space-y-3 text-gray-600">
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span>Feed during growing season (spring & summer)</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span>Use balanced liquid fertilizer diluted to half strength</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span>Don't fertilize newly repotted plants for 4-6 weeks</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span>Less is more - over-fertilizing can harm plants</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Repotting -->
+            <div class="bg-white rounded-2xl p-8 shadow-md">
+                <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mb-6">
+                    <i class="fas fa-exchange-alt text-3xl text-orange-500"></i>
+                </div>
+                <h3 class="font-display text-xl font-semibold mb-4">When to Repot</h3>
+                <ul class="space-y-3 text-gray-600">
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span>Roots growing out of drainage holes</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span>Plant becoming top-heavy or tipping over</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span>Water runs straight through the pot</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span>Choose a pot 1-2 inches larger in diameter</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Common Problems -->
+            <div class="bg-white rounded-2xl p-8 shadow-md">
+                <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-6">
+                    <i class="fas fa-bug text-3xl text-red-500"></i>
+                </div>
+                <h3 class="font-display text-xl font-semibold mb-4">Common Problems</h3>
+                <ul class="space-y-3 text-gray-600">
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-times text-red-500 mt-1"></i>
+                        <span><strong>Yellow leaves:</strong> Often overwatering</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-times text-red-500 mt-1"></i>
+                        <span><strong>Brown tips:</strong> Low humidity or water quality</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-times text-red-500 mt-1"></i>
+                        <span><strong>Leggy growth:</strong> Not enough light</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-times text-red-500 mt-1"></i>
+                        <span><strong>Drooping:</strong> Needs water or root issues</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

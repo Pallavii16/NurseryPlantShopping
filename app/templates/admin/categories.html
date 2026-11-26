@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Categories - Admin{% endblock %}
+
+{% block content %}
+<div class="bg-gray-100 min-h-screen">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex items-center justify-between mb-8">
+            <div>
+                <h1 class="font-display text-3xl font-bold text-gray-800">Categories</h1>
+                <p class="text-gray-600">Manage product categories</p>
+            </div>
+            <a href="{{ url_for('admin.add_category') }}" class="inline-flex items-center gap-2 px-6 py-3 text-white rounded-lg font-semibold" style="background: linear-gradient(135deg, #15803d 0%, #166534 100%);">
+                <i class="fas fa-plus"></i> Add Category
+            </a>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+            <table class="w-full">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">Category</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">Slug</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">Products</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">Status</th>
+                        <th class="px-6 py-4 text-right text-sm font-semibold text-gray-600">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    {% for category in categories %}
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-{{ category.icon or 'leaf' }} text-green-600"></i>
+                                </div>
+                                <span class="font-medium text-gray-800">{{ category.name }}</span>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-gray-500">{{ category.slug }}</td>
+                        <td class="px-6 py-4 text-gray-600">{{ category.product_count }}</td>
+                        <td class="px-6 py-4">
+                            {% if category.is_active %}
+                            <span class="px-2 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full">Active</span>
+                            {% else %}
+                            <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-full">Inactive</span>
+                            {% endif %}
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <a href="{{ url_for('admin.edit_category', category_id=category.id) }}" class="p-2 text-gray-400 hover:text-green-600" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <form action="{{ url_for('admin.delete_category', category_id=category.id) }}" method="post" class="inline" onsubmit="return confirm('Are you sure?');">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="p-2 text-gray-400 hover:text-red-600" title="Delete">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="px-6 py-12 text-center text-gray-500">No categories found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

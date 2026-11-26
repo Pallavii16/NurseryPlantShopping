@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Account - Go Green E-Nursery{% endblock %}
+
+{% block content %}
+<div class="min-h-[80vh] flex items-center justify-center py-12 px-4">
+    <div class="max-w-md w-full">
+        <!-- Logo -->
+        <div class="text-center mb-8">
+            <a href="{{ url_for('main.home') }}" class="inline-flex items-center gap-3">
+                <div class="w-14 h-14 gradient-bg rounded-full flex items-center justify-center">
+                    <i class="fas fa-leaf text-2xl text-white"></i>
+                </div>
+            </a>
+            <h1 class="font-display text-3xl font-bold text-gray-800 mt-4">Join Go Green</h1>
+            <p class="text-gray-600 mt-2">Create an account to start shopping</p>
+        </div>
+        
+        <!-- Register Form -->
+        <div class="bg-white rounded-2xl shadow-xl p-8">
+            <form method="POST" action="{{ url_for('auth.register') }}">
+                {{ form.hidden_tag() }}
+                
+                <!-- Name Fields -->
+                <div class="grid grid-cols-2 gap-4 mb-5">
+                    <div>
+                        <label for="first_name" class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                        {{ form.first_name(class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-forest-500 focus:border-transparent transition", placeholder="John") }}
+                        {% for error in form.first_name.errors %}
+                            <p class="mt-1 text-xs text-red-500">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                    <div>
+                        <label for="last_name" class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                        {{ form.last_name(class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-forest-500 focus:border-transparent transition", placeholder="Doe") }}
+                        {% for error in form.last_name.errors %}
+                            <p class="mt-1 text-xs text-red-500">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <!-- Email -->
+                <div class="mb-5">
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                            <i class="fas fa-envelope"></i>
+                        </span>
+                        {{ form.email(class="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-forest-500 focus:border-transparent transition", placeholder="you@example.com") }}
+                    </div>
+                    {% for error in form.email.errors %}
+                        <p class="mt-1 text-sm text-red-500">{{ error }}</p>
+                    {% endfor %}
+                </div>
+                
+                <!-- Phone -->
+                <div class="mb-5">
+                    <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number <span class="text-gray-400">(optional)</span></label>
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                            <i class="fas fa-phone"></i>
+                        </span>
+                        {{ form.phone(class="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-forest-500 focus:border-transparent transition", placeholder="+91 98765 43210") }}
+                    </div>
+                </div>
+                
+                <!-- Password -->
+                <div class="mb-5">
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                            <i class="fas fa-lock"></i>
+                        </span>
+                        {{ form.password(class="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-forest-500 focus:border-transparent transition", placeholder="Min. 6 characters") }}
+                    </div>
+                    {% for error in form.password.errors %}
+                        <p class="mt-1 text-sm text-red-500">{{ error }}</p>
+                    {% endfor %}
+                </div>
+                
+                <!-- Confirm Password -->
+                <div class="mb-6">
+                    <label for="confirm_password" class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                            <i class="fas fa-lock"></i>
+                        </span>
+                        {{ form.confirm_password(class="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-forest-500 focus:border-transparent transition", placeholder="••••••••") }}
+                    </div>
+                    {% for error in form.confirm_password.errors %}
+                        <p class="mt-1 text-sm text-red-500">{{ error }}</p>
+                    {% endfor %}
+                </div>
+                
+                <!-- Terms -->
+                <div class="mb-6">
+                    <label class="flex items-start gap-3 cursor-pointer">
+                        <input type="checkbox" required class="w-4 h-4 mt-1 text-forest-600 border-gray-300 rounded focus:ring-forest-500">
+                        <span class="text-sm text-gray-600">
+                            I agree to the <a href="{{ url_for('main.terms') }}" class="text-green-600 hover:underline">Terms of Service</a> and <a href="{{ url_for('main.privacy') }}" class="text-green-600 hover:underline">Privacy Policy</a>
+                        </span>
+                    </label>
+                </div>
+                
+                <!-- Submit Button -->
+                <button type="submit" class="w-full py-4 text-white font-semibold rounded-xl flex items-center justify-center gap-2" style="background: linear-gradient(135deg, #15803d 0%, #166534 100%);">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+            </form>
+        </div>
+        
+        <!-- Login Link -->
+        <p class="text-center mt-8 text-gray-600">
+            Already have an account? 
+            <a href="{{ url_for('auth.login') }}" class="text-green-600 hover:text-green-800 font-semibold">Sign In</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
+

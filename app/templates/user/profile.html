@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile - Go Green E-Nursery{% endblock %}
+
+{% block content %}
+<section class="py-12 bg-cream min-h-[60vh]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h1 class="font-display text-3xl font-bold text-gray-800 mb-8">My Profile</h1>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Sidebar -->
+            <div class="md:col-span-1">
+                <div class="bg-white rounded-2xl shadow-md p-6">
+                    <div class="text-center mb-6">
+                        <div class="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4" style="background: linear-gradient(135deg, #15803d 0%, #166534 100%);">
+                            <span class="text-3xl font-bold text-white">{{ current_user.first_name[0] }}{{ current_user.last_name[0] }}</span>
+                        </div>
+                        <h2 class="font-semibold text-gray-800">{{ current_user.full_name }}</h2>
+                        <p class="text-gray-500 text-sm">{{ current_user.email }}</p>
+                    </div>
+                    
+                    <nav class="space-y-2">
+                        <a href="{{ url_for('user.profile') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg text-white font-medium" style="background-color: #16a34a;">
+                            <i class="fas fa-user w-5"></i> Profile
+                        </a>
+                        
+                    </nav>
+                </div>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="md:col-span-2">
+                <!-- Profile Info -->
+                <div class="bg-white rounded-2xl shadow-md p-6 mb-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="font-display text-xl font-semibold">Personal Information</h3>
+                        
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <label class="text-sm text-gray-500">First Name</label>
+                            <p class="font-medium text-gray-800">{{ current_user.first_name }}</p>
+                        </div>
+                        <div>
+                            <label class="text-sm text-gray-500">Last Name</label>
+                            <p class="font-medium text-gray-800">{{ current_user.last_name }}</p>
+                        </div>
+                        <div>
+                            <label class="text-sm text-gray-500">Email</label>
+                            <p class="font-medium text-gray-800">{{ current_user.email }}</p>
+                        </div>
+                        <div>
+                            <label class="text-sm text-gray-500">Phone</label>
+                            <p class="font-medium text-gray-800">{{ current_user.phone or 'Not set' }}</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Address -->
+                <div class="bg-white rounded-2xl shadow-md p-6 mb-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="font-display text-xl font-semibold">Shipping Address</h3>
+                      
+                    </div>
+                    
+                   No address saved.
+                </div>
+                
+                
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

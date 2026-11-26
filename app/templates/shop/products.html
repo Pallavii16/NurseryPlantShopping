@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block title %}Shop Plants - Go Green E-Nursery{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="gradient-bg hero-pattern py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center text-white">
+            <h1 class="font-display text-4xl font-bold mb-4">Shop Plants</h1>
+            <p class="text-white/80 max-w-2xl mx-auto">Explore our collection of beautiful plants for your home and garden</p>
+        </div>
+    </div>
+</section>
+
+<section class="py-12 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Sidebar Filters -->
+            <aside class="lg:w-64 flex-shrink-0">
+                <div class="bg-white rounded-2xl shadow-md sticky top-24 flex flex-col" style="max-height: calc(100vh - 8rem);">
+                    <div class="p-6 border-b border-gray-100">
+                        <h3 class="font-display text-lg font-semibold flex items-center justify-between">
+                            Filters
+                            <a href="{{ url_for('shop.products') }}" class="text-sm text-green-600 font-normal hover:underline">Clear all</a>
+                        </h3>
+                    </div>
+                    
+                    <form method="get" action="{{ url_for('shop.products') }}" class="flex flex-col flex-1 overflow-hidden">
+        
+                        
+                        <div class="p-6 border-t border-gray-100 bg-gray-50">
+                            <button type="submit" class="w-full py-3 text-white font-semibold rounded-xl" style="background: linear-gradient(135deg, #15803d 0%, #166534 100%);">
+                                Apply Filters
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </aside>
+            
+            <!-- Products Grid -->
+            <div class="flex-1">
+                <!-- Toolbar -->
+                <div class="bg-white rounded-xl shadow-sm p-4 mb-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <p class="text-gray-600">
+                        Showing <span class="font-semibold">{{ products|length }}</span> of <span class="font-semibold">{{ total }}</span> plants
+                    </p>
+                    
+                    <div class="flex items-center gap-4">
+                        <label class="text-gray-600 text-sm">Sort by:</label>
+                        <select onchange="window.location.href=this.value" class="px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-forest-500 focus:border-transparent">
+                            <option value="{{ url_for('shop.products', **dict(request.args, sort='newest')) }}" {% if request.args.get('sort', 'newest') == 'newest' %}selected{% endif %}>Newest</option>
+                            
+                            
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Products Grid -->
+                {% if products %}
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+                    {% for product in products %}
+                        {% include 'components/product_card.html' %}
+                    {% endfor %}
+                </div>
+                
+                <!-- Pagination -->
+                {% if total_pages > 1 %}
+                <div class="mt-12 flex justify-center">
+                    <nav class="flex items-center gap-2">
+                        {% if page > 1 %}
+                        <a href="{{ url_for('shop.products', page=page-1, **filter_args) }}" class="px-4 py-2 bg-white border border-gray-200 rounded-lg hover:bg-forest-50 hover:border-forest-500 transition">
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+                        {% endif %}
+                        
+                        {% for p in range(1, total_pages + 1) %}
+                            {% if p == page %}
+                            <span class="px-4 py-2 bg-forest-600 text-white rounded-lg font-semibold">{{ p }}</span>
+                            {% elif p == 1 or p == total_pages or (p >= page - 2 and p <= page + 2) %}
+                            <a href="{{ url_for('shop.products', page=p, **filter_args) }}" class="px-4 py-2 bg-white border border-gray-200 rounded-lg hover:bg-forest-50 hover:border-forest-500 transition">{{ p }}</a>
+                            {% elif p == page - 3 or p == page + 3 %}
+                            <span class="px-2 text-gray-400">...</span>
+                            {% endif %}
+                        {% endfor %}
+                        
+                        {% if page < total_pages %}
+                        <a href="{{ url_for('shop.products', page=page+1, **filter_args) }}" class="px-4 py-2 bg-white border border-gray-200 rounded-lg hover:bg-forest-50 hover:border-forest-500 transition">
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                        {% endif %}
+                    </nav>
+                </div>
+                {% endif %}
+                
+                {% else %}
+                <!-- No Products -->
+                <div class="text-center py-16">
+                    <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-seedling text-4xl text-gray-400"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-semibold text-gray-800 mb-2">No plants found</h3>
+                    <p class="text-gray-600 mb-6">Try adjusting your filters or search criteria</p>
+                    <a href="{{ url_for('shop.products') }}" class="inline-flex items-center gap-2 px-6 py-3 btn-primary text-white rounded-xl font-semibold">
+                        <i class="fas fa-undo"></i> Clear Filters
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+

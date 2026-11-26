@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact Us - Go Green E-Nursery{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="gradient-bg hero-pattern py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+        <h1 class="font-display text-4xl md:text-5xl font-bold mb-4">Contact Us</h1>
+        <p class="text-xl text-white/80 max-w-2xl mx-auto">Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+    </div>
+</section>
+
+<section class="py-20 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid lg:grid-cols-3 gap-12">
+            <!-- Contact Info -->
+            <div class="lg:col-span-1 space-y-6">
+                <div class="bg-white rounded-2xl p-6 shadow-md">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-forest-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-map-marker-alt text-xl text-forest-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800">Visit Us</h3>
+                            <p class="text-gray-600">123 Green Street, Garden City, Seawoods</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-6 shadow-md">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-forest-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-phone text-xl text-forest-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800">Call Us</h3>
+                            <a href="" class="text-forest-600 ">+91 12345 67890</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-6 shadow-md">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-forest-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-envelope text-xl text-forest-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800">Email Us</h3>
+                            <a href="" class="text-forest-600 ">hello@gogreen.com</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-6 shadow-md">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 bg-forest-100 rounded-full flex items-center justify-center">
+                            <i class="fas fa-clock text-xl text-forest-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800">Working Hours</h3>
+                            <p class="text-gray-600">Mon - Sat: 9:00 AM - 7:00 PM</p>
+                            <p class="text-gray-600">Sunday: 10:00 AM - 5:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-2xl p-8 shadow-md">
+                    <h2 class="font-display text-2xl font-bold text-gray-800 mb-6">Send us a Message</h2>
+                    
+                    <form action="#" method="post" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                                <input type="text" name="first_name" required
+                                       class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-forest-500 focus:border-transparent transition"
+                                       placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                                <input type="text" name="last_name" required
+                                       class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-forest-500 focus:border-transparent transition"
+                                       placeholder="Doe">
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                <input type="email" name="email" required
+                                       class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-forest-500 focus:border-transparent transition"
+                                       placeholder="john@example.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                                <input type="tel" name="phone"
+                                       class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-forest-500 focus:border-transparent transition"
+                                       placeholder="+91 98765 43210">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                            <select name="subject" required
+                                    class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-forest-500 focus:border-transparent transition">
+                                <option value="">Select a topic</option>
+                                <option value="order">Order Inquiry</option>
+                                <option value="plant-care">Plant Care Help</option>
+                                <option value="shipping">Shipping Question</option>
+                                <option value="return">Return/Refund</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                            <textarea name="message" rows="5" required
+                                      class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-forest-500 focus:border-transparent transition resize-none"
+                                      placeholder="How can we help you?"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full py-4 btn-primary text-white font-semibold rounded-xl flex items-center justify-center gap-2">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

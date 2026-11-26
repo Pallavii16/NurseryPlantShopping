@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+
+{% block title %}Go Green E-Nursery - Bring Nature Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative overflow-hidden" style="background: linear-gradient(135deg, #166534 0%, #14532d 50%, #0f3d21 100%);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="inline-block px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium mb-6 text-white">
+                    🌿 Free shipping on orders over ₹999
+                </span>
+                <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-white">
+                    Bring Nature<br>
+                    <span class="text-green-300">Into Your Home</span>
+                </h1>
+                <p class="text-lg mb-8 max-w-xl text-gray-100">
+                    Discover our curated collection of premium indoor and outdoor plants. From low-maintenance succulents to statement-making monstera, find your perfect green companion.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="{{ url_for('shop.products') }}" class="inline-flex items-center gap-2 px-8 py-4 bg-white text-green-800 rounded-full font-semibold hover:bg-green-100 transition transform hover:scale-105 shadow-lg">
+                        <i class="fas fa-shopping-bag"></i> Shop Now
+                    </a>
+                    <a href="" class="inline-flex items-center gap-2 px-8 py-4 bg-white/30 backdrop-blur-sm text-white rounded-full font-semibold hover:bg-white/40 transition border border-white/30">
+                        <i class="fas fa-book-open"></i> Care Guide
+                    </a>
+                </div>
+            </div>
+            <div class="hidden lg:block relative">
+                <div class="absolute -top-10 -right-10 w-72 h-72 bg-green-400/20 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-10 -left-10 w-60 h-60 bg-yellow-400/20 rounded-full blur-3xl"></div>
+                <div class="relative bg-white/10 backdrop-blur-sm rounded-3xl p-8 transform rotate-3 hover:rotate-0 transition-transform duration-500">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="aspect-square bg-green-100 rounded-2xl flex items-center justify-center">
+                            <i class="fas fa-seedling text-6xl text-green-500"></i>
+                        </div>
+                        <div class="aspect-square bg-yellow-100 rounded-2xl flex items-center justify-center">
+                            <i class="fas fa-spa text-6xl text-yellow-600"></i>
+                        </div>
+                        <div class="aspect-square bg-pink-100 rounded-2xl flex items-center justify-center">
+                            <i class="fas fa-fan text-6xl text-pink-500"></i>
+                        </div>
+                        <div class="aspect-square bg-blue-100 rounded-2xl flex items-center justify-center">
+                            <i class="fas fa-leaf text-6xl text-blue-500"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Wave Divider -->
+    <div class="absolute bottom-0 left-0 right-0">
+        <svg viewBox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 50L48 45.7C96 41.3 192 32.7 288 30.2C384 27.7 480 31.3 576 40.8C672 50.3 768 65.7 864 65.8C960 66 1056 51 1152 45.7C1248 40.3 1344 44.7 1392 46.8L1440 49V100H1392C1344 100 1248 100 1152 100C1056 100 960 100 864 100C768 100 672 100 576 100C480 100 384 100 288 100C192 100 96 100 48 100H0V50Z" fill="#FDF8F3"/>
+        </svg>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-16 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="bg-white rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition">
+                <div class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-truck text-2xl text-forest-600"></i>
+                </div>
+                <h3 class="font-semibold text-gray-800 mb-1">Free Shipping</h3>
+                <p class="text-sm text-gray-500">On orders over ₹999</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition">
+                <div class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-shield-alt text-2xl text-forest-600"></i>
+                </div>
+                <h3 class="font-semibold text-gray-800 mb-1">Plant Guarantee</h3>
+                <p class="text-sm text-gray-500">30-day health guarantee</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition">
+                <div class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-headset text-2xl text-forest-600"></i>
+                </div>
+                <h3 class="font-semibold text-gray-800 mb-1">Expert Support</h3>
+                <p class="text-sm text-gray-500">Plant care assistance</p>
+            </div>
+            <div class="bg-white rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition">
+                <div class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-box-open text-2xl text-forest-600"></i>
+                </div>
+                <h3 class="font-semibold text-gray-800 mb-1">Secure Packaging</h3>
+                <p class="text-sm text-gray-500">Plants arrive safely</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories Section -->
+{% if categories %}
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <span class="font-medium uppercase tracking-wider" style="color: #16a34a;">Browse By</span>
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-gray-800 mt-2">Shop by Category</h2>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {% for category in categories[:8] %}
+            <a href="{{ url_for('shop.category', slug=category.slug) }}" class="group">
+                <div class="relative aspect-square rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition" style="background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);">
+                    {% if category.image %}
+                        <img src="{{ url_for('static', filename='uploads/' + category.image) }}" 
+                             alt="{{ category.name }}"
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4">
+                            <h3 class="font-display text-lg font-semibold text-white drop-shadow-lg">{{ category.name }}</h3>
+                            <p class="text-white/90 text-sm">{{ category.product_count }} plants</p>
+                        </div>
+                    {% else %}
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-{{ category.icon or 'leaf' }} text-6xl text-green-400 group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4" style="background: linear-gradient(to top, rgba(21, 128, 61, 0.9), transparent);">
+                            <h3 class="font-display text-lg font-semibold text-white">{{ category.name }}</h3>
+                            <p class="text-green-100 text-sm">{{ category.product_count }} plants</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}
+

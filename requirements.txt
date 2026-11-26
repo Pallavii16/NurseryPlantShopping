@@ -1,0 +1,27 @@
+# Flask Core
+Flask==2.3.3
+Werkzeug==2.3.7
+
+# MongoDB Database
+flask-mongoengine>=1.0.0
+mongoengine>=0.27.0
+pymongo>=4.5.0
+
+# Authentication & Security
+Flask-Login>=0.6.0
+Flask-Bcrypt>=1.0.0
+python-dotenv>=1.0.0
+
+# Forms & Validation
+Flask-WTF>=1.2.0
+WTForms>=3.0.0
+email-validator>=2.0.0
+
+# File Uploads
+Pillow>=10.0.0
+
+# PDF Generation (optional)
+reportlab>=4.0.0
+
+# Email (optional)
+Flask-Mail>=0.9.0

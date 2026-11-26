@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Customers - Admin{% endblock %}
+
+{% block content %}
+<div class="bg-gray-100 min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="mb-8">
+            <h1 class="font-display text-3xl font-bold text-gray-800">Customers</h1>
+            <p class="text-gray-600">View and manage customers</p>
+        </div>
+        
+        <!-- Search -->
+        <div class="bg-white rounded-xl shadow-sm p-4 mb-6">
+            <form method="get" class="flex gap-4">
+                <input type="text" name="q" value="{{ request.args.get('q', '') }}" placeholder="Search by name or email..." 
+                       class="flex-1 px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-green-500">
+                <button type="submit" class="px-6 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-900">Search</button>
+            </form>
+        </div>
+        
+        <!-- Customers Table -->
+        <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+            <table class="w-full">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">Customer</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">Phone</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">Joined</th>
+                        <th class="px-6 py-4 text-left text-sm font-semibold text-gray-600">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    {% for customer in customers %}
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold" style="background: linear-gradient(135deg, #15803d 0%, #166534 100%);">
+                                    {{ customer.first_name[0] }}
+                                </div>
+                                <div>
+                                    <p class="font-medium text-gray-800">{{ customer.full_name }}</p>
+                                    <p class="text-sm text-gray-500">{{ customer.email }}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 text-gray-600">{{ customer.phone or 'N/A' }}</td>
+                        <td class="px-6 py-4 text-gray-500">{{ (customer.created_at|ist_time).strftime('%b %d, %Y') if customer.created_at else '' }}</td>
+                        <td class="px-6 py-4">
+                            {% if customer.is_active %}
+                            <span class="px-2 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full">Active</span>
+                            {% else %}
+                            <span class="px-2 py-1 bg-red-100 text-red-700 text-xs font-medium rounded-full">Inactive</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="px-6 py-12 text-center text-gray-500">No customers found</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            
+            {% if total_pages > 1 %}
+            <div class="px-6 py-4 border-t border-gray-100 flex items-center justify-center">
+                <nav class="flex items-center gap-2">
+                    {% if page > 1 %}<a href="{{ url_for('admin.customers', page=page-1, q=request.args.get('q')) }}" class="px-3 py-1 border rounded hover:bg-gray-50">Prev</a>{% endif %}
+                    <span class="px-3 py-1">Page {{ page }} of {{ total_pages }}</span>
+                    {% if page < total_pages %}<a href="{{ url_for('admin.customers', page=page+1, q=request.args.get('q')) }}" class="px-3 py-1 border rounded hover:bg-gray-50">Next</a>{% endif %}
+                </nav>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+

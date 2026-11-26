@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+
+{% block title %}Search: {{ query }} - Go Green E-Nursery{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="py-12" style="background: linear-gradient(135deg, #166534 0%, #14532d 100%);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center text-white">
+            <h1 class="font-display text-4xl font-bold mb-4">Search Results</h1>
+            {% if query %}
+                <p class="text-white/80">Showing results for "<span class="font-semibold">{{ query }}</span>"</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="py-12 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Search Box -->
+        <div class="max-w-2xl mx-auto mb-12">
+            <form action="{{ url_for('shop.search') }}" method="get" class="flex gap-3">
+                <div class="relative flex-1">
+                    <input type="text" name="q" value="{{ query }}" placeholder="Search for plants..." 
+                           class="w-full pl-12 pr-4 py-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-transparent text-lg">
+                    <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg"></i>
+                </div>
+                <button type="submit" class="px-8 py-4 text-white font-semibold rounded-xl transition" style="background: linear-gradient(135deg, #15803d 0%, #166534 100%);">
+                    Search
+                </button>
+            </form>
+        </div>
+        
+        <!-- Results Count -->
+        <div class="mb-8">
+            <p class="text-gray-600">
+                {% if total > 0 %}
+                    Found <span class="font-semibold text-gray-800">{{ total }}</span> plant{{ 's' if total != 1 else '' }} matching your search
+                {% else %}
+                    No plants found for your search
+                {% endif %}
+            </p>
+        </div>
+        
+        {% if products %}
+        <!-- Products Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {% for product in products %}
+                {% include 'components/product_card.html' %}
+            {% endfor %}
+        </div>
+        
+        <!-- Pagination -->
+        {% if total_pages > 1 %}
+        <div class="mt-12 flex justify-center">
+            <nav class="flex items-center gap-2">
+                {% if page > 1 %}
+                <a href="{{ url_for('shop.search', q=query, page=page-1, **filter_args) }}" class="px-4 py-2 bg-white border border-gray-200 rounded-lg hover:bg-green-50 hover:border-green-500 transition">
+                    <i class="fas fa-chevron-left"></i>
+                </a>
+                {% endif %}
+                
+                {% for p in range(1, total_pages + 1) %}
+                    {% if p == page %}
+                    <span class="px-4 py-2 text-white rounded-lg font-semibold" style="background-color: #16a34a;">{{ p }}</span>
+                    {% elif p == 1 or p == total_pages or (p >= page - 2 and p <= page + 2) %}
+                    <a href="{{ url_for('shop.search', q=query, page=p, **filter_args) }}" class="px-4 py-2 bg-white border border-gray-200 rounded-lg hover:bg-green-50 hover:border-green-500 transition">{{ p }}</a>
+                    {% elif p == page - 3 or p == page + 3 %}
+                    <span class="px-2 text-gray-400">...</span>
+                    {% endif %}
+                {% endfor %}
+                
+                {% if page < total_pages %}
+                <a href="{{ url_for('shop.search', q=query, page=page+1, **filter_args) }}" class="px-4 py-2 bg-white border border-gray-200 rounded-lg hover:bg-green-50 hover:border-green-500 transition">
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+                {% endif %}
+            </nav>
+        </div>
+        {% endif %}
+        
+        {% else %}
+        <!-- No Results -->
+        <div class="text-center py-16">
+            <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <i class="fas fa-search text-4xl text-gray-400"></i>
+            </div>
+            <h3 class="font-display text-xl font-semibold text-gray-800 mb-2">No plants found</h3>
+            <p class="text-gray-600 mb-6">We couldn't find any plants matching "{{ query }}"</p>
+            <div class="space-y-4">
+                <p class="text-gray-500">Try:</p>
+                <ul class="text-gray-600 space-y-2">
+                    <li>• Checking your spelling</li>
+                    <li>• Using more general terms</li>
+                    <li>• Browsing our categories instead</li>
+                </ul>
+            </div>
+            <a href="{{ url_for('shop.products') }}" class="inline-flex items-center gap-2 px-6 py-3 text-white rounded-xl font-semibold mt-8" style="background: linear-gradient(135deg, #15803d 0%, #166534 100%);">
+                <i class="fas fa-leaf"></i> Browse All Plants
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

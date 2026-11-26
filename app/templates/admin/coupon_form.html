@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ title }} - Admin{% endblock %}
+
+{% block content %}
+<div class="bg-gray-100 min-h-screen">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="mb-8">
+            <a href="{{ url_for('admin.coupons') }}" class="text-green-600 hover:text-green-800 font-medium flex items-center gap-2">
+                <i class="fas fa-arrow-left"></i> Back to Coupons
+            </a>
+        </div>
+        
+        <div class="bg-white rounded-xl shadow-sm p-8">
+            <h1 class="font-display text-2xl font-bold text-gray-800 mb-6">{{ title }}</h1>
+            
+            <form method="POST">
+                {{ form.hidden_tag() }}
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Coupon Code *</label>
+                        {{ form.code(class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-green-500 uppercase", placeholder="e.g., SAVE20") }}
+                        {% for error in form.code.errors %}<p class="mt-1 text-sm text-red-500">{{ error }}</p>{% endfor %}
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                        {{ form.description(class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-green-500") }}
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Discount Type</label>
+                            {{ form.discount_type(class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-green-500") }}
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Discount Value *</label>
+                            {{ form.discount_value(class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-green-500") }}
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Minimum Order Amount (₹)</label>
+                            {{ form.min_order_amount(class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-green-500") }}
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Max Discount (₹)</label>
+                            {{ form.max_discount(class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-green-500") }}
+                            <p class="mt-1 text-sm text-gray-500">For percentage discounts</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Usage Limit</label>
+                            {{ form.usage_limit(class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-green-500") }}
+                            <p class="mt-1 text-sm text-gray-500">Leave empty for unlimited</p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Valid Until</label>
+                            {{ form.valid_until(class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-green-500", type="datetime-local") }}
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            {{ form.is_active(class="w-4 h-4 text-green-600 rounded") }}
+                            <span class="text-gray-700">Active</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="flex gap-4 mt-8">
+                    <button type="submit" class="flex-1 py-4 text-white font-semibold rounded-xl" style="background: linear-gradient(135deg, #15803d 0%, #166534 100%);">
+                        Create Coupon
+                    </button>
+                    <a href="{{ url_for('admin.coupons') }}" class="px-8 py-4 border border-gray-200 text-gray-700 font-semibold rounded-xl hover:bg-gray-50">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+
+{% block title %}Returns & Refunds - Go Green E-Nursery{% endblock %}
+
+{% block content %}
+<section class="gradient-bg hero-pattern py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+        <h1 class="font-display text-4xl md:text-5xl font-bold mb-4">Returns & Refunds</h1>
+        <p class="text-xl text-white/80 max-w-2xl mx-auto">Our hassle-free return and refund policy</p>
+    </div>
+</section>
+
+<section class="py-20 bg-cream">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-2xl shadow-md p-8 md:p-12 space-y-8">
+            <!-- 30-Day Guarantee -->
+            <div>
+                <h2 class="font-display text-2xl font-bold text-gray-800 mb-4 flex items-center gap-3">
+                    <i class="fas fa-shield-alt text-green-600"></i> 30-Day Plant Health Guarantee
+                </h2>
+                <p class="text-gray-600 mb-4">
+                    We stand behind the quality of our plants. If your plant arrives damaged or unhealthy, or if it dies within 30 days of delivery, we'll replace it or provide a full refund.
+                </p>
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                    <p class="text-green-800 font-medium">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        This guarantee applies to all plants purchased from Go Green E-Nursery.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Return Conditions -->
+            <div>
+                <h2 class="font-display text-2xl font-bold text-gray-800 mb-4 flex items-center gap-3">
+                    <i class="fas fa-clipboard-check text-blue-600"></i> Return Conditions
+                </h2>
+                <p class="text-gray-600 mb-4">To be eligible for a return or refund:</p>
+                <ul class="space-y-3 text-gray-600">
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span>Contact us within <strong>48 hours</strong> of delivery with photos of the damaged/unhealthy plant</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span>Plant must be in its original condition (not repotted or significantly altered)</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span>For 30-day guarantee claims, provide photos showing the plant's condition</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-check text-green-500 mt-1"></i>
+                        <span>Original packaging should be retained if possible</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Return Process -->
+            <div>
+                <h2 class="font-display text-2xl font-bold text-gray-800 mb-4 flex items-center gap-3">
+                    <i class="fas fa-undo text-purple-600"></i> How to Return
+                </h2>
+                <div class="space-y-4">
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-8 h-8 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold">1</div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800">Contact Us</h3>
+                            <p class="text-gray-600">Email us at <a href="mailto:returns@gogreen.com" class="text-green-600 hover:underline">returns@gogreen.com</a> or call us at <a href="tel:+911234567890" class="text-green-600 hover:underline">+91 12345 67890</a> with your order number and photos.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-8 h-8 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold">2</div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800">Review</h3>
+                            <p class="text-gray-600">Our team will review your request and photos within 24-48 hours.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-8 h-8 bg-green-100 rounded-full flex items-center justify-center text-green-600 font-bold">3</div>
+                        <div>
+                            <h3 class="font-semibold text-gray-800">Resolution</h3>
+                            <p class="text-gray-600">We'll either arrange a replacement or process a full refund to your original payment method.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Refund Policy -->
+            <div>
+                <h2 class="font-display text-2xl font-bold text-gray-800 mb-4 flex items-center gap-3">
+                    <i class="fas fa-rupee-sign text-yellow-600"></i> Refund Policy
+                </h2>
+                <div class="space-y-4">
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                        <h3 class="font-semibold text-gray-800 mb-2">Processing Time</h3>
+                        <p class="text-gray-600">Refunds are processed within 5-7 business days after approval. The amount will be credited to your original payment method.</p>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                        <h3 class="font-semibold text-gray-800 mb-2">What's Refunded</h3>
+                        <p class="text-gray-600">You'll receive a full refund of the product price. Shipping charges are non-refundable unless the return is due to our error.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Non-Returnable Items -->
+            <div>
+                <h2 class="font-display text-2xl font-bold text-gray-800 mb-4 flex items-center gap-3">
+                    <i class="fas fa-times-circle text-red-600"></i> Non-Returnable Items
+                </h2>
+                <p class="text-gray-600 mb-4">The following items cannot be returned:</p>
+                <ul class="space-y-2 text-gray-600">
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-times text-red-500 mt-1"></i>
+                        <span>Plants that have been repotted or significantly altered</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-times text-red-500 mt-1"></i>
+                        <span>Plants damaged due to improper care (overwatering, insufficient light, etc.)</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-times text-red-500 mt-1"></i>
+                        <span>Returns requested after 30 days of delivery</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <i class="fas fa-times text-red-500 mt-1"></i>
+                        <span>Custom or personalized orders</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Contact -->
+            <div class="bg-gray-50 rounded-lg p-6">
+                <h3 class="font-semibold text-gray-800 mb-2">Need Help?</h3>
+                <p class="text-gray-600 mb-4">If you have questions about returns or refunds, our customer service team is here to help.</p>
+                <a href="{{ url_for('main.contact') }}" class="inline-flex items-center gap-2 text-green-600 hover:text-green-800 font-medium">
+                    Contact Us <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

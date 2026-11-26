@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}FAQ - Go Green E-Nursery{% endblock %}
+
+{% block content %}
+<section class="gradient-bg hero-pattern py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+        <h1 class="font-display text-4xl md:text-5xl font-bold mb-4">Frequently Asked Questions</h1>
+        <p class="text-xl text-white/80">Find answers to common questions about our plants and services</p>
+    </div>
+</section>
+
+<section class="py-20 bg-cream">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="space-y-4">
+            <!-- FAQ Item -->
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                <button class="w-full px-6 py-4 text-left flex items-center justify-between focus:outline-none" onclick="toggleFaq(this)">
+                    <span class="font-semibold text-gray-800">How do you ship plants safely?</span>
+                    <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                </button>
+                <div class="hidden px-6 pb-4 text-gray-600">
+                    <p>We use specially designed eco-friendly packaging to ensure your plants arrive in perfect condition. Each plant is securely wrapped with the soil protected to prevent spilling. We also include care instructions with every order.</p>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                <button class="w-full px-6 py-4 text-left flex items-center justify-between focus:outline-none" onclick="toggleFaq(this)">
+                    <span class="font-semibold text-gray-800">What is your return policy?</span>
+                    <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                </button>
+                <div class="hidden px-6 pb-4 text-gray-600">
+                    <p>We offer a 30-day plant health guarantee. If your plant arrives damaged or unhealthy, please contact us within 48 hours with photos, and we'll send a replacement or issue a full refund.</p>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                <button class="w-full px-6 py-4 text-left flex items-center justify-between focus:outline-none" onclick="toggleFaq(this)">
+                    <span class="font-semibold text-gray-800">How long does delivery take?</span>
+                    <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                </button>
+                <div class="hidden px-6 pb-4 text-gray-600">
+                    <p>Delivery typically takes 3-7 business days depending on your location. Metro cities usually receive orders within 3-4 days. You'll receive tracking information once your order ships.</p>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                <button class="w-full px-6 py-4 text-left flex items-center justify-between focus:outline-none" onclick="toggleFaq(this)">
+                    <span class="font-semibold text-gray-800">Do you offer plant care support?</span>
+                    <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                </button>
+                <div class="hidden px-6 pb-4 text-gray-600">
+                    <p>Yes! Our plant experts are available via email and WhatsApp to help with any plant care questions. We also provide detailed care guides for each plant on our product pages.</p>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                <button class="w-full px-6 py-4 text-left flex items-center justify-between focus:outline-none" onclick="toggleFaq(this)">
+                    <span class="font-semibold text-gray-800">Are your plants pet-friendly?</span>
+                    <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                </button>
+                <div class="hidden px-6 pb-4 text-gray-600">
+                    <p>We have a dedicated collection of pet-friendly plants. Look for the paw icon on product pages, or use our "Pet Friendly" filter in the shop to find plants that are safe for cats and dogs.</p>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+                <button class="w-full px-6 py-4 text-left flex items-center justify-between focus:outline-none" onclick="toggleFaq(this)">
+                    <span class="font-semibold text-gray-800">Do you ship internationally?</span>
+                    <i class="fas fa-chevron-down text-gray-400 transition-transform"></i>
+                </button>
+                <div class="hidden px-6 pb-4 text-gray-600">
+                    <p>Currently, we only ship within India. We're working on expanding our delivery network and hope to offer international shipping in the future.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-12 text-center">
+            <p class="text-gray-600 mb-4">Still have questions?</p>
+            <a href="{{ url_for('main.contact') }}" class="inline-flex items-center gap-2 px-6 py-3 btn-primary text-white rounded-xl font-semibold">
+                <i class="fas fa-envelope"></i> Contact Us
+            </a>
+        </div>
+    </div>
+</section>
+
+{% block extra_js %}
+<script>
+function toggleFaq(button) {
+    const content = button.nextElementSibling;
+    const icon = button.querySelector('i');
+    
+    content.classList.toggle('hidden');
+    icon.classList.toggle('rotate-180');
+}
+</script>
+{% endblock %}
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
